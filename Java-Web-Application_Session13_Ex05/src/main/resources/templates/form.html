@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thêm/Sửa đơn thuốc</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+        }
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #2196F3;
+            box-shadow: 0 0 5px rgba(33, 150, 243, 0.3);
+        }
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+        }
+        .btn-submit {
+            flex: 1;
+            padding: 12px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        .btn-submit:hover {
+            background-color: #45a049;
+        }
+        .btn-cancel {
+            flex: 1;
+            padding: 12px;
+            background-color: #999;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            text-align: center;
+        }
+        .btn-cancel:hover {
+            background-color: #777;
+        }
+        .error-message {
+            color: #f44336;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+        .form-group.error input,
+        .form-group.error textarea {
+            border-color: #f44336;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1 th:text="${prescription.id != null ? 'Sửa đơn thuốc' : 'Thêm đơn thuốc'}"></h1>
+
+    <form th:action="@{/prescriptions/save}" method="post" th:object="${prescription}">
+        <input type="hidden" th:field="*{id}">
+
+        <div class="form-group">
+            <label for="patientId">ID Bệnh nhân *</label>
+            <input type="number" id="patientId" th:field="*{patientId}" required>
+            <div class="error-message" th:if="${#fields.hasErrors('patientId')}" th:errors="*{patientId}"></div>
+        </div>
+
+        <div class="form-group">
+            <label for="patientName">Tên bệnh nhân *</label>
+            <input type="text" id="patientName" th:field="*{patientName}" required>
+            <div class="error-message" th:if="${#fields.hasErrors('patientName')}" th:errors="*{patientName}"></div>
+        </div>
+
+        <div class="form-group">
+            <label for="quantity">Số lượng *</label>
+            <input type="number" id="quantity" th:field="*{quantity}" min="0" required>
+            <div class="error-message" th:if="${#fields.hasErrors('quantity')}" th:errors="*{quantity}"></div>
+        </div>
+
+        <div class="form-group">
+            <label for="prescriptionDate">Ngày kê đơn *</label>
+            <input type="datetime-local" id="prescriptionDate" th:field="*{prescriptionDate}">
+            <div class="error-message" th:if="${#fields.hasErrors('prescriptionDate')}" th:errors="*{prescriptionDate}"></div>
+        </div>
+
+
+        <div class="form-group">
+            <label for="diagnosis">Chẩn đoán</label>
+            <textarea id="diagnosis" th:field="*{diagnosis}"></textarea>
+            <div class="error-message" th:if="${#fields.hasErrors('diagnosis')}" th:errors="*{diagnosis}"></div>
+        </div>
+
+        <div class="form-group">
+            <label for="notes">Ghi chú</label>
+            <textarea id="notes" th:field="*{notes}"></textarea>
+            <div class="error-message" th:if="${#fields.hasErrors('notes')}" th:errors="*{notes}"></div>
+        </div>
+
+        <div class="button-group">
+            <button type="submit" class="btn-submit">Lưu</button>
+            <a href="/prescriptions" class="btn-cancel">Hủy</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>
